@@ -14,8 +14,11 @@
   "setting": "CONTENTSWEEP_INSPECTOR_MCP_COMMAND",
   "endpoint": null,
   "runtime_artifact": {
-    "version": "0.3.0",
-    "python": ">=3.12"
+    "version": "0.3.0.post1",
+    "python": ">=3.12",
+    "filename": "contentsweep_prodcheck-0.3.0.post1-py3-none-any.whl",
+    "url": "https://inspector.contentsweep.ai/inspector/download/contentsweep_prodcheck-0.3.0.post1-py3-none-any.whl",
+    "sha256": "cde0176ad237b2958b16ff9042abc50dbbb84f29b3b1f086ae93b3bdb4aaf2ad"
   },
   "skill": "inspect-release",
   "repository": "https://github.com/SameagolStudios/production-readiness-inspector-examples",

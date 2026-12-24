@@ -10,7 +10,18 @@ The [CI gate](integrations/inspector/ci_gate.sh) shows how to check a project wi
 
 ## Run the example locally
 
-Python 3.12, Production Readiness Inspector 0.3.0 and `mcp==2.3.0` must already be installed in your virtual environment. Run these commands from the repository root on macOS or Linux with the environment active.
+Use Python 3.12 in a new virtual environment. Download the [free local wheel](https://inspector.contentsweep.ai/inspector/download/contentsweep_prodcheck-0.3.0.post1-py3-none-any.whl) and verify its SHA-256 before installing. Run the following from the example repository root on macOS or Linux.
+
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+wheel="$(mktemp -d)/contentsweep_prodcheck-0.3.0.post1-py3-none-any.whl"
+curl --fail --silent --show-error --location 'https://inspector.contentsweep.ai/inspector/download/contentsweep_prodcheck-0.3.0.post1-py3-none-any.whl' -o "$wheel" &&
+  printf '%s  %s\n' 'cde0176ad237b2958b16ff9042abc50dbbb84f29b3b1f086ae93b3bdb4aaf2ad' "$wheel" | shasum -a 256 -c - &&
+  python -m pip install "$wheel" 'mcp==2.3.0'
+```
+
+After the checksum and installation succeed, run the client.
 
 ```sh
 python demo/fastapi_health.py

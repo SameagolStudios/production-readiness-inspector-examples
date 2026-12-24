@@ -25,11 +25,12 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          INSPECTOR_WHEEL_SHA256: ${{ vars.INSPECTOR_WHEEL_SHA256 }}
+          INSPECTOR_WHEEL_SHA256: "cde0176ad237b2958b16ff9042abc50dbbb84f29b3b1f086ae93b3bdb4aaf2ad"
         run: |
           set -euo pipefail
           : "${INSPECTOR_WHEEL_SHA256:?Set the verified digest in repository variables}"
-          wheel=project/vendor/contentsweep_prodcheck-0.3.0-py3-none-any.whl
+          wheel="$RUNNER_TEMP/contentsweep_prodcheck-0.3.0.post1-py3-none-any.whl"
+          curl --fail --silent --show-error --location "https://inspector.contentsweep.ai/inspector/download/contentsweep_prodcheck-0.3.0.post1-py3-none-any.whl" -o "$wheel"
           printf "%s  %s\n" "$INSPECTOR_WHEEL_SHA256" "$wheel" | sha256sum --check --status
           python -m pip install --no-index --no-deps "$wheel"
           mkdir -p reports

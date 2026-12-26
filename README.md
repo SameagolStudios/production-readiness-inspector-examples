@@ -1,5 +1,7 @@
 # Production Readiness Inspector examples
 
+[Install for MCP or Gemini CLI](CLIENTS.md) · [Download v1.0.1](https://github.com/SameagolStudios/production-readiness-inspector-examples/releases/tag/v1.0.1) · [Agent skill](skills/inspect-release/SKILL.md)
+
 [Check a FastAPI health route](demo/fastapi_health.md) with a plain function, a registered route and a syntax error. The [Python client](demo/fastapi_health.py) checks all three cases without starting the app.
 
 ## Compare a release

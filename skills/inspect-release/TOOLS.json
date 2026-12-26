@@ -1,0 +1,20 @@
+{
+  "source_sha256": "b7e5e7cbeaac47abb3ef1cd78629c448f29b9173466d1938ba1bdcecf0f90db4",
+  "tools": [
+    {
+      "name": "inspect_repository",
+      "description": "Create a local Python/FastAPI release handoff with file-linked Python, Docker and Actions findings.\n\nUse a prior result as baseline to distinguish current and resolved findings.\nPaths are relative to the configured root. No target code runs; no network, uploads or remote\nrepositories. A ready result covers only shipped static rules. Check\ncomplete, issues, coverage and findings before declaring a release ready.",
+      "parameters": {
+        "path": "str",
+        "baseline": "dict[str, Any] | None"
+      },
+      "returns": "dict[str, Any]",
+      "task": "Inspect local release evidence",
+      "prerequisites": "Explicit configured root, relative contained path, compatible baseline if used",
+      "outputs": "Bounded static findings, complete flag, issues and coverage",
+      "approval": "Authorized read-only scan; no upload or target-code execution",
+      "credits": "No credits consumed",
+      "retry": "Safe unchanged read; timestamps can differ; ready is not runtime certification"
+    }
+  ]
+}

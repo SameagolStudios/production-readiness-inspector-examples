@@ -1,0 +1,11 @@
+{
+  "name": "contentsweep-inspector",
+  "version": "1.0.1",
+  "description": "Inspect an authorized Python repository for static release issues and compare the results with a baseline.",
+  "author": {
+    "name": "Sameagol Studios",
+    "email": "founder@sameagolstudios.com"
+  },
+  "homepage": "https://inspector.contentsweep.ai/inspector",
+  "repository": "https://github.com/SameagolStudios/production-readiness-inspector-examples"
+}

@@ -26,7 +26,7 @@ The skill contains instructions. Configure the local server separately using the
 For Claude Code, add the shared marketplace once, then install this plugin.
 
 ~~~sh
-claude plugin marketplace add SameagolStudios/contentsweep-supplier-feed-examples
+claude plugin marketplace add SameagolStudios/supplier-feed-examples
 claude plugin install contentsweep-inspector@contentsweep
 ~~~
 

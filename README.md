@@ -1,6 +1,8 @@
 # Production Readiness Inspector examples
 
-[Sameagol Studios](https://sameagolstudios.com/inspector) · [Setup guide](https://sameagolstudios.com/inspector/docs) · [Sample run](https://sameagolstudios.com/inspector/demo)
+[Sameagol Studios](https://sameagolstudios.com/inspector) · [Setup guide](https://sameagolstudios.com/inspector/docs) · [Sample run](https://sameagolstudios.com/inspector/demo) · [Synthetic sample ZIP](https://mcp.sameagolstudios.com/inspector/demo/demo.zip)
+
+[Studio 1.0.2 prerelease](https://github.com/SameagolStudios/production-readiness-inspector-examples/releases/tag/v1.0.2) includes local MCP and Gemini CLI packages for Apple Silicon macOS and x86-64 Linux. Keep your existing setup until you verify the new one.
 
 [Install for MCP or Gemini CLI](CLIENTS.md) · [Download v1.0.1](https://github.com/SameagolStudios/production-readiness-inspector-examples/releases/tag/v1.0.1) · [Agent skill](skills/inspect-release/SKILL.md)
 
@@ -34,4 +36,4 @@ python demo/run.py --mode local --command "$(command -v prodcheck-mcp)" --output
 
 Use only the supplied synthetic data. The example needs no account, upload or paid call. You can also inspect the [recorded results](demo/expected.json) without installing anything.
 
-[View the full walkthrough](https://inspector.contentsweep.ai/inspector/demos/release-handoff) · [Apache 2.0 license](LICENSE)
+[View the Studio sample](https://sameagolstudios.com/inspector/demo) · [Apache 2.0 license](LICENSE)

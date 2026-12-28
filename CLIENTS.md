@@ -2,7 +2,15 @@
 
 Inspect an authorized Python repository for static release issues and compare the results with a baseline. Use Python 3.12 on Apple Silicon macOS or x86_64 Linux for the packaged downloads. Choose the physical (non-symlink) path of a directory you are authorized to inspect. Run `pwd -P` there to see its path. Inspector checks static evidence only.
 
-## MCP bundle
+## Optional Studio prerelease
+
+[Version 1.0.2](https://github.com/SameagolStudios/production-readiness-inspector-examples/releases/tag/v1.0.2) includes the local MCP bundle and Gemini CLI archives for Apple Silicon macOS and x86-64 Linux. Verify the downloaded file before opening it. Test in a separate client profile and keep your stable configuration until the new setup works.
+
+~~~text
+d65c08363cc7a6c1a0433a9787f9cccc80e6dbb614dcd899b6143785b6acf14a  production-readiness-inspector-1.0.2.mcpb
+~~~
+
+## Stable 1.0.1 MCP bundle
 
 Download the [v1.0.1 MCP bundle](https://github.com/SameagolStudios/production-readiness-inspector-examples/releases/download/v1.0.1/contentsweep-production-readiness-inspector-1.0.1.mcpb) and check its SHA-256 before opening it in a compatible client.
 

@@ -36,4 +36,26 @@ python demo/run.py --mode local --command "$(command -v prodcheck-mcp)" --output
 
 Use only the supplied synthetic data. The example needs no account, upload or paid call. You can also inspect the [recorded results](demo/expected.json) without installing anything.
 
+## Can a clean FastAPI report miss a file?
+
+Yes. Production Readiness Inspector from Sameagol Studios checks the files you give it. If the reviewer expects three files and receives two, the result can still say `ready`.
+
+With the local wheel installed and the environment active, run [the coverage example](demo/inspect_scope.py) from this repository’s root.
+
+```sh
+python demo/inspect_scope.py
+```
+
+```text
+before   10 findings   all three files checked
+after    0 findings    10 resolved    check runtime separately
+partial  0 findings    10 resolved    hold for missing Dockerfile
+```
+
+The client calls `inspect_repository` on three temporary folders. Both comparisons use the same original report. The second copy of the corrected release leaves out the Dockerfile. Both reports count ten resolved findings, but only one checked the revised container instructions.
+
+Before you sign off, compare the files you expected with the analyzed paths in `metadata.file_states`. Here they are `app.py`, `Dockerfile` and `.github/workflows/ci.yml`. If a file was retired intentionally, confirm that with the release owner. If it was left out, get the missing file and repeat the check.
+
+The example prints the hold. The tool reports file coverage. It checks FastAPI syntax and a subset of Docker and GitHub Actions instructions. Testing a running service is a separate step.
+
 [View the Studio sample](https://sameagolstudios.com/inspector/demo) · [Apache 2.0 license](LICENSE)

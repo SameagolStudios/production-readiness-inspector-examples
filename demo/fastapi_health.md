@@ -14,7 +14,7 @@ The [FastAPI guide to path operations](https://fastapi.tiangolo.com/tutorial/fir
 
 ## Try the three cases locally
 
-Use a Python 3.12 environment with Production Readiness Inspector 0.3.0 and `mcp==2.3.0` available. From the Inspector source checkout, run the [example client](fastapi_health.py) with that environment’s Python.
+Start with the [public examples and local installation steps](../README.md#run-the-example-locally). Install the verified free 0.3.0.post1 wheel and `mcp==2.3.0` in a Python 3.12 environment. From the examples repository root, run the [example client](fastapi_health.py).
 
 ```bash
 .venv/bin/python demo/fastapi_health.py

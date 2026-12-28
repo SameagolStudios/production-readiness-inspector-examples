@@ -47,6 +47,6 @@ GET /inspector/api/reports/{id}/html with that same Bearer key exports the hando
 
 Two comparable local reports and an HTML review handoff with resolved and current findings, coverage and file evidence.
 
-[Example inputs, setup and recorded output](https://inspector.contentsweep.ai/inspector/integrate#workflow-handoff).
+[Setup guide](https://sameagolstudios.com/inspector/docs) · [Sample inputs and results](https://sameagolstudios.com/inspector/demo) · [Synthetic ZIP](https://mcp.sameagolstudios.com/inspector/demo/demo.zip)
 
 <!-- contentsweep-workflow-handoff:end -->

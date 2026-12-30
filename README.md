@@ -14,6 +14,27 @@ Compare the [original files](demo/fixtures/defective) with the [corrected files]
 
 The [CI gate](integrations/inspector/ci_gate.sh) shows how to check a project with an independently verified local wheel. See also the [pull request example](examples/fastapi-release-review/README.md).
 
+## How can CI catch a workflow permission regression?
+
+Imagine a pull request changes a read-only workflow to `permissions: write-all`. Check the permission finding in the candidate and in its baseline. A text search alone also picks up commands that print those words.
+
+Download [the Inspector sample ZIP](https://sameagolstudios.com/inspector/demo). From the extracted directory, run this Python 3 comparison of two recorded scans. Leave the synthetic workflows unexecuted.
+
+```python
+import json
+from pathlib import Path
+runs = json.loads(Path("expected.json").read_text())["result"]
+for stage in ("before", "after"):
+    report = runs[stage]
+    hits = [f["evidence"][0]["locator"] for f in report["findings"]
+            if f["id"] == "PR-CI-002"]
+    print(stage, report["verdict"], hits)
+```
+
+The defective scan returns `needs_review` and points to `.github/workflows/ci.yml:3`. The corrected scan returns `ready` and an empty list. Compare the two files under `fixtures/defective` and `fixtures/corrected`. The corrected workflow grants `contents: read`, while a shell step still echoes the old permission text.
+
+For a regression test, treat the corrected file as your baseline and the defective file as the candidate. Hold the candidate for review if the finding reappears. First confirm that both scans analyzed the workflow. This check covers a subset of workflow syntax and says nothing about whether a job ran successfully.
+
 ## Run the example locally
 
 Use Python 3.12 in a new virtual environment. Download the [free local wheel](https://inspector.contentsweep.ai/inspector/download/contentsweep_prodcheck-0.3.0.post1-py3-none-any.whl) and verify its SHA-256 before installing. Run the following from the example repository root on macOS or Linux.

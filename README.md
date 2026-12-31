@@ -80,3 +80,24 @@ Before you sign off, compare the files you expected with the analyzed paths in `
 The example prints the hold. The tool reports file coverage. It checks FastAPI syntax and a subset of Docker and GitHub Actions instructions. Testing a running service is a separate step.
 
 [View the Studio sample](https://sameagolstudios.com/inspector/demo) · [Apache 2.0 license](LICENSE)
+
+## Does a root user in the builder stage reach the shipped container?
+
+A multi-stage Dockerfile may use root during the build and then start a fresh runtime stage under a numeric user. A different final stage can inherit root through an earlier stage. Review the final stage and its lineage before changing the Dockerfile. In the [Inspector fixture](https://sameagolstudios.com/inspector/demo), the corrected example intentionally still contains `USER root` in the builder.
+
+From the extracted demo, compare the saved scans with Python 3. This does not build images or run workflows.
+
+```python
+import json
+from pathlib import Path
+
+runs = json.loads(Path("expected.json").read_text())["result"]
+for name in ("before", "after"):
+    hits = [finding["id"] for finding in runs[name]["findings"]
+            if finding["id"] == "PR-DOCKER-002"]
+    print(name, hits)
+```
+
+The defective example contains the finding and the corrected example has none. Read the two Dockerfiles under `fixtures/defective` and `fixtures/corrected`: the defective runtime starts from the earlier `base` stage, while the corrected final stage sets `USER 10001`. The synthetic pinned digest is for parsing only. For a real release, verify the evaluated final-stage user in the image that will ship, including deployment overrides.
+
+[Download the two static inspection fixtures](https://sameagolstudios.com/inspector/demo).

@@ -101,3 +101,23 @@ for name in ("before", "after"):
 The defective example contains the finding and the corrected example has none. Read the two Dockerfiles under `fixtures/defective` and `fixtures/corrected`: the defective runtime starts from the earlier `base` stage, while the corrected final stage sets `USER 10001`. The synthetic pinned digest is for parsing only. For a real release, verify the evaluated final-stage user in the image that will ship, including deployment overrides.
 
 [Download the two static inspection fixtures](https://sameagolstudios.com/inspector/demo).
+
+## Which Docker base images still need a fixed digest?
+
+A tag can resolve to different image content over time. In the [Inspector example](https://sameagolstudios.com/inspector/demo), the final Docker stage in one fixture inherits from an earlier stage. Inspect the external base and the stage lineage before calling the release reproducible.
+
+Run this with Python 3 next to the extracted sample. It reads two recorded static inspections.
+
+```python
+import json
+from pathlib import Path
+
+reports = json.loads(Path("expected.json").read_text())["result"]
+for stage in ("before", "after"):
+    ids = [item["id"] for item in reports[stage]["findings"]]
+    print(stage, "mutable-base-finding", "PR-DOCKER-001" in ids)
+```
+
+Expect `before mutable-base-finding True` and `after mutable-base-finding False`. The second Dockerfile uses a synthetic digest to exercise parsing. For a real build, choose and record a verified digest for the intended platform, then review dependency locks and build inputs separately. A digest finding tells you about the Dockerfile and does not establish that a built image passed a startup or security check.
+
+[Download the paired Dockerfiles and reports](https://sameagolstudios.com/inspector/demo).

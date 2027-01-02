@@ -121,3 +121,25 @@ for stage in ("before", "after"):
 Expect `before mutable-base-finding True` and `after mutable-base-finding False`. The second Dockerfile uses a synthetic digest to exercise parsing. For a real build, choose and record a verified digest for the intended platform, then review dependency locks and build inputs separately. A digest finding tells you about the Dockerfile and does not establish that a built image passed a startup or security check.
 
 [Download the paired Dockerfiles and reports](https://sameagolstudios.com/inspector/demo).
+
+## Where does Inspector report an unpinned GitHub Action?
+
+A workflow can reference an external action by a moving tag. Inspector points to the `uses` declaration so a reviewer can decide which dependency to pin. The location helps distinguish two separate actions in the same file.
+
+Use Python 3 from the extracted [Inspector sample](https://sameagolstudios.com/inspector/demo) to read the recorded before-and-after scans. Leave the example workflows disabled.
+
+```python
+import json
+from pathlib import Path
+
+runs = json.loads(Path("expected.json").read_text())["result"]
+for name in ("before", "after"):
+    findings = runs[name]["findings"]
+    locations = [item["evidence"][0]["locator"] for item in findings
+                 if item["id"] == "PR-CI-001"]
+    print(name, locations)
+```
+
+The first report points to lines 8 and 11 of `.github/workflows/ci.yml`. The latter has no findings for that rule. The corrected fixture uses synthetic references for parsing. For a real workflow, confirm the full commit at the intended upstream release, pin it and retest the workflow in your normal review process.
+
+[Download the two paired workflow fixtures](https://sameagolstudios.com/inspector/demo).
